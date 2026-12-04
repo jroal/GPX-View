@@ -342,8 +342,6 @@
         }
       }
 
-      if (latLngs.length === 0) throw new Error('No valid track or route points');
-
       const timeNode = trkptNodes[i].querySelector('time');
       if (timeNode && timeNode.textContent) {
         const t = new Date(timeNode.textContent.trim());
@@ -353,6 +351,8 @@
         }
       }
     }
+
+    if (latLngs.length === 0) throw new Error('No valid track or route points');
 
     const startTimeStr = firstTime ? firstTime.toLocaleString() : "not available";
     let durationStr = "not available";
