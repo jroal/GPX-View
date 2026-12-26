@@ -106,6 +106,13 @@
     attribution: 'Tiles © Esri'
   });
 
+  const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles © Esri'
+  });
+
+  const satelliteWithLabelsLayer = L.layerGroup([satelliteLayer, labelsLayer]);
+
   const map = L.map('map', {
     center: [36.1699, -115.1398],
     zoom: 10,
@@ -114,7 +121,8 @@
 
   L.control.layers({
     "Default Map": osmLayer,
-    "Satellite View": satelliteLayer
+    "Satellite View": satelliteLayer,
+    "Satellite with Labels": satelliteWithLabelsLayer
   }).addTo(map);
 
   // App State
